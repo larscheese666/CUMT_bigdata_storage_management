@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>交互式查询</title>
+    <script src="static/js/vue.min.js"></script>
+    <script src="static/js/antd.min.js"></script>
+    <!--引入公共组件-->
+    <link href="static/css/antd.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="static/css/style.css" />
+    <link rel="stylesheet" href="static/css/table.css" />
+</head>
+
+<body>
+    <div id="app">
+        <div class="wrapper">
+            <a href="index.html" class="goback">
+                < 返回</a>
+                    <div class="search">
+                        <a-row :gutter="24">
+                            <a-col :span="4">
+                                <a-input placeholder="请输入车牌地" v-model="queryParams.CP" />
+                            </a-col>
+                            <a-col :span="4">
+                                <a-input placeholder="请输入车型" v-model="queryParams.CX" />
+                            </a-col>
+                            <a-col :span="4">
+                                <a-input placeholder="请输入行政区划" v-model="queryParams.SFZCKMC" />
+                            </a-col>
+                            <a-col :span="4">
+                                <a-input placeholder="请输入过站时间" v-model="queryParams.RKSJ" />
+                            </a-col>
+                            <a-col :span="4">
+                                <a-select placeholder="请输入方向" v-model="queryParams.BZ" style="width: 100%">
+                                    <a-select-option value="入">
+                                        入
+                                    </a-select-option>
+                                    <a-select-option value="出">
+                                        出
+                                    </a-select-option>
+                                </a-select>
+                            </a-col>
+                            <a-col :span="4">
+                                <a-button type="primary" @click="getData">
+                                    查询
+                                </a-button>
+                                <a-button type="primary" @click="reset">
+                                    重置
+                                </a-button>
+                            </a-col>
+                        </a-row>
+                    </div>
+
+                    <div class="table">
+                        <a-table :columns="columns" :data-source="dataSource" :pagination='ipagination'
+                            @change='handleTableChange'></a-table>
+                    </div>
+        </div>
+    </div>
+</body>
+
+<script>
+    const columns = [
+        {
+            title: '序号',
+            dataIndex: 'xh',
+            key: 'xh',
+        },
+        {
+            title: '方向',
+            key: 'bz',
+            dataIndex: 'bz',
+        },
+        {
+            title: '车牌',
+            dataIndex: 'cp',
+            key: 'cp',
+        },
+        {
+            title: '行政区划',
+            dataIndex: 'sfzckmc',
+            key: 'sfzckmc',
+        },
+        // {
+        //     title: '收费站入口名称',
+        //     dataIndex: 'sfzrkmc',
+        //     key: 'sfzrkmc',
+        // },
+        {
+            title: '车型',
+            dataIndex: 'cx',
+            key: 'cx',
+        },
+        {
+            title: '过车时间',
+            dataIndex: 'rksj',
+            key: 'rksj',
+        },
+        // {
+        //     title: '出口时间',
+        //     dataIndex: 'cksj',
+        //     key: 'cksj',
+        // },
+    ];
+
+    const data = [{
+        "bz": "深圳入",
+        "cp": "粤S47***",
+        "rksj": "2020-12-21 23:53:00",
+        "cksj": "2020-12-22 00:00:00",
+        "sfzckmc": "广东罗田主线站",
+        "xh": 4,
+        "sfzrkmc": "广东大岭山站",
+        "cx": "一型车(货)"
+    },
+    { "bz": "深圳入", "cp": "粤RYL***", "rksj": "2020-12-21 23:55:00", "cksj": "2020-12-22 00:00:00", "sfzckmc": "广东罗田主线站", "xh": 13, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" }, { "bz": "深圳入", "cp": "粤S9V***", "rksj": "2020-12-21 23:56:00", "cksj": "2020-12-22 00:00:00", "sfzckmc": "广东罗田主线站", "xh": 25, "sfzrkmc": "广东大岭山站", "cx": "一型车(货)" }, { "bz": "深圳入", "cp": "粤B7K***", "rksj": "2020-12-21 23:57:00", "cksj": "2020-12-22 00:01:00", "sfzckmc": "广东罗田主线站", "xh": 35, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" }, { "bz": "深圳入", "cp": "粤B6P***", "rksj": "2020-12-21 23:56:00", "cksj": "2020-12-22 00:01:00", "sfzckmc": "广东罗田主线站", "xh": 38, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" }, { "bz": "深圳入", "cp": "粤B66***", "rksj": "2020-12-21 23:57:00", "cksj": "2020-12-22 00:01:00", "sfzckmc": "广东罗田主线站", "xh": 41, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" }, { "bz": "深圳入", "cp": "粤A0B***", "rksj": "2020-12-21 23:56:00", "cksj": "2020-12-22 00:01:00", "sfzckmc": "广东罗田主线站", "xh": 49, "sfzrkmc": "广东大岭山站", "cx": "一型车(货)" }, { "bz": "深圳入", "cp": "粤BZ5***", "rksj": "2020-12-21 23:57:00", "cksj": "2020-12-22 00:01:00", "sfzckmc": "广东罗田主线站", "xh": 52, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" }, { "bz": "深圳入", "cp": "粤BN8***", "rksj": "2020-12-21 23:56:00", "cksj": "2020-12-22 00:02:00", "sfzckmc": "广东罗田主线站", "xh": 62, "sfzrkmc": "广东大岭山站", "cx": "一型车(货)" }, { "bz": "深圳入", "cp": "粤B63***", "rksj": "2020-12-21 23:52:00", "cksj": "2020-12-22 00:02:00", "sfzckmc": "广东罗田主线站", "xh": 69, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" },{
+        "bz": "深圳入",
+        "cp": "粤S47***",
+        "rksj": "2020-12-21 23:53:00",
+        "cksj": "2020-12-22 00:00:00",
+        "sfzckmc": "广东罗田主线站",
+        "xh": 4,
+        "sfzrkmc": "广东大岭山站",
+        "cx": "一型车(货)"
+    },
+    { "bz": "深圳入", "cp": "粤RYL***", "rksj": "2020-12-21 23:55:00", "cksj": "2020-12-22 00:00:00", "sfzckmc": "广东罗田主线站", "xh": 13, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" }, { "bz": "深圳入", "cp": "粤S9V***", "rksj": "2020-12-21 23:56:00", "cksj": "2020-12-22 00:00:00", "sfzckmc": "广东罗田主线站", "xh": 25, "sfzrkmc": "广东大岭山站", "cx": "一型车(货)" }, { "bz": "深圳入", "cp": "粤B7K***", "rksj": "2020-12-21 23:57:00", "cksj": "2020-12-22 00:01:00", "sfzckmc": "广东罗田主线站", "xh": 35, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" }, { "bz": "深圳入", "cp": "粤B6P***", "rksj": "2020-12-21 23:56:00", "cksj": "2020-12-22 00:01:00", "sfzckmc": "广东罗田主线站", "xh": 38, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" }, { "bz": "深圳入", "cp": "粤B66***", "rksj": "2020-12-21 23:57:00", "cksj": "2020-12-22 00:01:00", "sfzckmc": "广东罗田主线站", "xh": 41, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" }, { "bz": "深圳入", "cp": "粤A0B***", "rksj": "2020-12-21 23:56:00", "cksj": "2020-12-22 00:01:00", "sfzckmc": "广东罗田主线站", "xh": 49, "sfzrkmc": "广东大岭山站", "cx": "一型车(货)" }, { "bz": "深圳入", "cp": "粤BZ5***", "rksj": "2020-12-21 23:57:00", "cksj": "2020-12-22 00:01:00", "sfzckmc": "广东罗田主线站", "xh": 52, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" }, { "bz": "深圳入", "cp": "粤BN8***", "rksj": "2020-12-21 23:56:00", "cksj": "2020-12-22 00:02:00", "sfzckmc": "广东罗田主线站", "xh": 62, "sfzrkmc": "广东大岭山站", "cx": "一型车(货)" }, { "bz": "深圳入", "cp": "粤B63***", "rksj": "2020-12-21 23:52:00", "cksj": "2020-12-22 00:02:00", "sfzckmc": "广东罗田主线站", "xh": 69, "sfzrkmc": "广东大岭山站", "cx": "一型车(客)" }]
+
+
+    // 在 #app 标签下渲染一个按钮组件
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                queryParams: {
+                    CP: '',
+                    CX: '',
+                    SFZCKMC: '',
+                    RKSJ: '',
+                    BZ: ''
+                },
+                dataSource: data,
+                columns: columns,
+                URL: 'http://localhost:8086/queryByMutiCondition',
+                ipagination: {
+                    current: 1,
+                    pageSize: 10,
+                    total: 0,
+                    pageSizeOptions: ['10', '20', '30'],
+                    showTotal: (total, range) => {
+                        return range[0] + '-' + range[1] + ' 共' + total + '条'
+                    },
+                    showQuickJumper: true,
+                    showSizeChanger: true,
+                },
+            }
+        },
+        created() {
+            this.getData()
+        },
+        methods: {
+            getData() {
+                let urlParams = ''
+                const that = this
+                urlParams = this.getQueryParams(this.queryParams)
+                if (urlParams === '') {
+                    urlParams = `?pageNum=${this.ipagination.current}&pageSize=${this.ipagination.pageSize}`
+                } else {
+                    urlParams += `&pageNum=${this.ipagination.current}&pageSize=${this.ipagination.pageSize}`
+                }
+                // 创建XMLHttpRequest对象
+                var xhr = new XMLHttpRequest();
+                // 配置请求方法和URL  
+                xhr.open('GET', this.URL + urlParams, true);
+                // 设置请求成功的回调函数  
+                xhr.onload = function () {
+                    if (xhr.status === 200) {
+                        // 请求成功，处理响应数据  
+                        antd.message.success("请求成功!!!")
+                        console.log('返回值---', JSON.parse(xhr.responseText))
+                        const result = JSON.parse(xhr.responseText);
+                        that.dataSource = result.etcs
+                        that.ipagination.total = result.queryNum
+                        // 在这里对响应数据进行处理  
+                    } else {
+                        // 请求失败，处理错误情况  
+                        antd.message.error("请求失败!!!!")
+                        console.error('请求失败：' + xhr.statusText);
+                    }
+                };
+
+                // 设置请求错误的回调函数  
+                xhr.onerror = function () {
+                    antd.message.error("请求失败!!!")
+                };
+
+                // 发送请求  
+                xhr.send();
+            },
+            // url参数构建
+            getQueryParams(params) {
+                var queryString = '';
+                for (var key in params) {
+                    // if (params.hasOwnProperty(key) && params[key] !== '') {
+                        queryString += '&' + key + '=' + encodeURIComponent(params[key]);
+                    // }
+                }
+                return queryString.replace('&', '?'); // 将第一个'&'替换为'?'  
+            },
+            // 重置
+            reset() {
+                this.queryParams = {
+                    CP: '',
+                    CX: '',
+                    SFZCKMC: '',
+                    RKSJ: '',
+                    BZ: ''
+                }
+                this.getData()
+            },
+            handleTableChange(pagination, filters, sorter) {
+                //分页变化时触发
+                this.ipagination = pagination
+                this.getData()
+            },
+
+        },
+    });
+</script>
+
+</html>

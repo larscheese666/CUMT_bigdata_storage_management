@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+
+<head>
+    <meta charset="UTF-8">
+    <title>徐州高速公路交通大数据平台</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/map.css">
+
+</head>
+
+<body>
+    <div class="data" id="app">
+
+        <div class="data-title">
+            <div class="title-left fl"></div>
+            <div class="title-center fl"></div>
+            <div class="title-right fr"></div>
+        </div>
+        <div class="data-content">
+            <div class="con-left fl">
+                <div class="left-top">
+                    <div class="info">
+                        <div class="info-title">实时统计</div>
+                        <img src="img/bj-1.png" alt="" class="bj-1">
+                        <img src="img/bj-2.png" alt="" class="bj-2">
+                        <img src="img/bj-3.png" alt="" class="bj-3">
+                        <img src="img/bj-4.png" alt="" class="bj-4">
+                        <div class="info-main">
+                            <div class="info-1">
+                                <div class="info-img fl">
+                                    <img src="img/info-img-1.png" alt="">
+                                </div>
+                                <div class="info-text fl">
+                                    <p>今日进徐州流量(辆)</p>
+                                    <p> {{carInNum}} </p>
+                                </div>
+                            </div>
+                            <div class="info-2">
+                                <div class="info-img fl">
+                                    <img src="img/info-img-2.png" alt="">
+                                </div>
+                                <div class="info-text fl">
+                                    <p>今日出徐州流量(辆)</p>
+                                    <p>{{ carOutNum }}</p>
+                                </div>
+                            </div>
+                            <div class="info-3">
+                                <div class="info-img fl">
+                                    <img src="img/info-img-3.png" alt="">
+                                </div>
+                                <div class="info-text fl">
+                                    <p>有效车牌统计数(辆)</p>
+                                    <p>{{ carVaildNum }} </p>
+                                </div>
+                            </div>
+                            <div class="info-4">
+                                <div class="info-img fl">
+                                    <img src="img/info-img-4.png" alt="">
+                                </div>
+                                <div class="info-text fl">
+                                    <p>检测率(%)</p>
+                                    <p>{{ carVaildRadio }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="top-bottom">
+                        <div class="title">各省份出入徐车流量占比</div>
+                        <img src="img/bj-1.png" alt="" class="bj-1">
+                        <img src="img/bj-2.png" alt="" class="bj-2">
+                        <img src="img/bj-3.png" alt="" class="bj-3">
+                        <img src="img/bj-4.png" alt="" class="bj-4">
+                        <div id="echarts_1" class="charts"></div>
+                    </div>
+                </div>
+                <div class="left-bottom">
+                    <div class="title">车型分类</div>
+                    <img src="img/bj-1.png" alt="" class="bj-1">
+                    <img src="img/bj-2.png" alt="" class="bj-2">
+                    <img src="img/bj-3.png" alt="" class="bj-3">
+                    <img src="img/bj-4.png" alt="" class="bj-4">
+                    <div id="echarts_2" class="charts"></div>
+                </div>
+            </div>
+            <div class="con-center fl">
+                <!--            <div class="'"-->
+                <div class="map-num">
+                    <p>实时进出车辆(辆)</p>
+                    <div class="num">
+                        <span>{{ carNum }}</span>
+                    </div>
+                </div>
+                <div class="cen-top" id="map"></div>
+                <div class="cen-bottom">
+                    <div class="title">每时入站流量趋势</div>
+                    <img src="img/bj-1.png" alt="" class="bj-1">
+                    <img src="img/bj-2.png" alt="" class="bj-2">
+                    <img src="img/bj-3.png" alt="" class="bj-3">
+                    <img src="img/bj-4.png" alt="" class="bj-4">
+                    <div id="echarts_3" class="charts"></div>
+                </div>
+            </div>
+            <div class="con-right fr">
+                <div class="right-top">
+                    <div class="title">各行政区划车流量分布</div>
+                    <img src="img/bj-1.png" alt="" class="bj-1">
+                    <img src="img/bj-2.png" alt="" class="bj-2">
+                    <img src="img/bj-3.png" alt="" class="bj-3">
+                    <img src="img/bj-4.png" alt="" class="bj-4">
+                    <div id="echarts_4" class="charts"></div>
+                </div>
+                <div class="right-center">
+                    <div class="title">出入徐州车流量情况</div>
+                    <img src="img/bj-1.png" alt="" class="bj-1">
+                    <img src="img/bj-2.png" alt="" class="bj-2">
+                    <img src="img/bj-3.png" alt="" class="bj-3">
+                    <img src="img/bj-4.png" alt="" class="bj-4">
+                    <div id="echarts_5" class="charts"></div>
+                </div>
+                <div class="right-bottom">
+                    <div class="title">预警信息提示</div>
+                    <img src="img/bj-1.png" alt="" class="bj-1">
+                    <img src="img/bj-2.png" alt="" class="bj-2">
+                    <img src="img/bj-3.png" alt="" class="bj-3">
+                    <img src="img/bj-4.png" alt="" class="bj-4">
+                    <div class="scroll-container">
+                        <div class="scroll-content" id="scroll-content">
+                        </div>
+                     </div>
+<!--                    <div id="echarts_7" class="charts"></div>-->
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+    fetchData(); // 初始加载数据
+    function fetchData() {
+                fetch('http://localhost:8087/get_traffic_data')
+                    .then(response => response.json())
+                    .then(data => {
+                        const container = document.getElementById('scroll-content');
+                        container.innerHTML = ''; // 清空之前的内容
+                        data.forEach(item => {
+                            const card = document.createElement('div');
+                            card.className = 'card';
+
+                            const div = document.createElement('div');
+                            div.className = 'item';
+                            div.textContent = `${item.local_time} ${item.intersection} 车流量：${item.count} ${item.alert}`;
+                            card.appendChild(div); // 将.item添加到.card中
+                            container.appendChild(card); // 将.card添加到容中器
+                            // container.appendChild(div);
+                        });
+                    })
+                    .catch(error => console.error('Error fetching data:', error));
+        }
+
+    // 每5秒更新数据
+    setInterval(fetchData,5000);
+
+</script>
+</body>
+<script src="js/jquery-2.1.1.min.js"></script>
+<script src="js/echarts.min.js"></script>
+<script src="js/china.js"></script>
+<script src="js/echarts.js">
+    // setInterval(fetchAllData, 3000);
+</script>
+<script>
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                carInNum: 1157,
+                carOutNum: 315,
+                carNum: 1472,
+                carVaildNum: 1472,
+                carTotalRatio: '',
+                carVaildRadio: 100
+            }
+        },
+        created() {
+            setInterval(this.getData, 3000);
+        },
+        methods: {
+            // getData() {
+            //     fetch('http://localhost:8086/queryTotalNum')
+            //         .then(response => {
+            //             return response.json();
+            //         })
+            //         .then(data => {
+            //             console.log(data);
+            //             this.carNum = data['carNum']
+            //             this.carVaildNum = data['carVaildNum']
+            //             this.carVaildRadio = data['carVaildRadio']
+            //             this.carInNum = data['carInNum']
+            //             this.carOutNum = data['carOutNum']
+            //         })
+            //         .catch(error => {
+            //             // 处理网络请求的错误
+            //             console.error('发生错误:', error);
+            //         });
+            //     // setTimeout(()=>{
+            //     //     this.carNum = 1000
+            //     // },3000)
+            // }
+            getData() {
+                fetch('http://localhost:8086/queryTotalNum')
+                    .then(response => {
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log(data);
+                        // 初始化车数
+                        // this.carNum = 1472;
+                        //this.carVaildNum = data['carVaildNum'];
+                        //this.carVaildRadio = data['carVaildRadio'];
+                        //this.carInNum = data['carInNum'];
+                        //this.carOutNum = data['carOutNum'];
+
+                        // 每隔3秒更新车数
+                        setInterval(() => {
+                            // 随机增加 5 到 10 的数
+                            let randomCarNumIncrease = Math.floor(Math.random() * 6) + 5;
+                            let randomCarInNumIncrease = Math.floor(Math.random() * 7) + 3;
+
+                            // 更新车数，只增加不减少
+                            this.carNum += randomCarNumIncrease;
+                            this.carInNum += randomCarInNumIncrease;
+                            if(randomCarNumIncrease - randomCarInNumIncrease >0 )
+                                this.carOutNum = this.carNum - this.carInNum; // 计算 carOutNum
+                            this.carVaildNum = this.carNum
+
+                            // 打印更新后的数据
+                            console.log(`carNum: ${this.carNum}, carInNum: ${this.carInNum}, carOutNum: ${this.carOutNum}`);
+                        }, 3000); // 每3秒更新一次
+                    })
+                    .catch(error => {
+                        // 处理网络请求的错误
+                        console.error('发生错误:', error);
+                    });
+
+            }
+
+
+        },
+    });
+</script>
+
+</html>

@@ -1,0 +1,41 @@
+* {padding: 0; margin: 0;}
+
+body {
+	color: #333;
+}
+
+a {
+	color: #4C84FC;
+}
+
+@font-face {
+	font-family: 'iconfont';
+	src: url('//at.alicdn.com/t/c/font_3893830_gb5pfdhuisw.woff2?t=1681803070997') format('woff2'),
+		url('//at.alicdn.com/t/c/font_3893830_gb5pfdhuisw.woff?t=1681803070997') format('woff'),
+		url('//at.alicdn.com/t/c/font_3893830_gb5pfdhuisw.ttf?t=1681803070997') format('truetype');
+}
+
+@font-face {
+	font-family: 'li-iconfont';
+	src: url('//at.alicdn.com/t/c/font_4029237_5vycaen7ypx.woff2?t=1682079011296') format('woff2'),
+		url('//at.alicdn.com/t/c/font_4029237_5vycaen7ypx.woff?t=1682079011296') format('woff'),
+		url('//at.alicdn.com/t/c/font_4029237_5vycaen7ypx.ttf?t=1682079011296') format('truetype');
+}
+
+::-webkit-scrollbar {
+	width: 0px;
+	height: 1px;
+	padding:0 1px;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    -webkit-box-shadow: inset 0 0 10px #b99043;
+    background: white;
+}
+
+::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 5px #f0f0f0;
+    border-radius: 0;
+    background: white;
+}
